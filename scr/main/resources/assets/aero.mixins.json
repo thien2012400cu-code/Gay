@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.aero.client.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["MinecraftClientMixin", "EntityMixin", "LightmapTextureManagerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
