@@ -6,22 +6,27 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - run: unzip -o aero-client.zip
+      - name: Fix folder name and list files
+        run: |
+          if [ -d scr ] && [ ! -d src ]; then mv scr src; fi
+          find src -type f | sort
       - uses: actions/setup-java@v5
         with:
           distribution: microsoft
           java-version: '25'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.9.4'
       - name: Build
         shell: bash
-        working-directory: aero-client
-        run: bash gradlew build --stacktrace 2>&1 | tee build.log
+        run: gradle build --stacktrace 2>&1 | tee build.log
       - uses: actions/upload-artifact@v7
         if: success()
         with:
           name: aero-jar
-          path: aero-client/build/libs/*.jar
+          path: build/libs/*.jar
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: build-log
-          path: aero-client/build.log
+          path: build.log
